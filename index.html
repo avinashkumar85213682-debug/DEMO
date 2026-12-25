@@ -335,7 +335,7 @@
                     <button type="button" id="roleToggleBtn" class="btn btn-purple btn-sm" style="font-weight:800;" onclick="toggleRoleSwitchModal()">🛡️ Admin Mode</button>
                     <button type="button" class="btn btn-emerald btn-sm admin-only-el" style="font-weight:800; box-shadow:0 3px 10px rgba(5,150,105,0.32);" onclick="openSendClientLiveLinkModal()">📲 Client / Teacher लिंक भेजें</button>
                     <button type="button" class="btn btn-soft-indigo btn-sm admin-only-el" onclick="openClientOnboardingWizard()">🚀 New Setup</button>
-                    <button type="button" id="cloudSyncHeaderBtn" class="btn btn-soft-emerald btn-sm admin-only-el" onclick="openCloudSyncModal()">☁️ Live Sync: savitri26</button>
+                    <button type="button" id="cloudSyncHeaderBtn" class="btn btn-soft-emerald btn-sm admin-only-el" onclick="openCloudSyncModal()">☁️ Live Sync: bharatlal27</button>
                     <button type="button" class="btn btn-soft btn-sm admin-only-el" onclick="exportBackupJSON()">⬇ Backup</button>
                     <label class="btn btn-soft btn-sm admin-only-el" style="cursor:pointer;">
                         ⬆ Restore
@@ -1162,7 +1162,7 @@
         <div class="modal-card sm">
             <div class="modal-hero"><button type="button" class="modal-close" onclick="closeModal('cloudSyncModal')">✕</button><h3 style="font-size:1.15rem; font-weight:800;">☁️ Savitri Live Cloud Sync</h3></div>
             <div class="modal-body">
-                <div class="form-group"><label>Cloud Room Code</label><input type="text" id="syncRoomIdInput" class="input-control" value="savitri26"></div>
+                <div class="form-group"><label>Cloud Room Code</label><input type="text" id="syncRoomIdInput" class="input-control" value="bharatlal27"></div>
                 <div style="display:flex; gap:8px;">
                     <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveAndConnectSyncRoom()">🔗 Connect Room</button>
                     <button type="button" class="btn btn-emerald" style="flex:1;" onclick="pushDataToCloudNow()">⬆️ Push Now</button>
@@ -1195,7 +1195,7 @@
                 <div class="form-grid">
                     <div class="form-group"><label>Coaching Name *</label><input type="text" id="clientShareCoachingName" class="input-control" oninput="refreshClientSharePreview()"></div>
                     <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="clientSharePhoneInput" class="input-control" placeholder="e.g. 9876543210"></div>
-                    <div class="form-group"><label>Cloud Room Code</label><input type="text" id="clientShareRoomInput" class="input-control" value="savitri26" oninput="refreshClientSharePreview()"></div>
+                    <div class="form-group"><label>Cloud Room Code</label><input type="text" id="clientShareRoomInput" class="input-control" value="bharatlal27" oninput="refreshClientSharePreview()"></div>
                     <div class="form-group">
                         <label>Link Mode</label>
                         <select id="clientShareModeSelect" class="input-control" onchange="refreshClientSharePreview()">
@@ -1445,7 +1445,7 @@
             var DEFAULT_DATA = {
                 instituteName: "SAVITRI INSTITUTE",
                 instituteLogo: "",
-                syncRoomId: "savitri26",
+                syncRoomId: "bharatlal27",
                 academicYears: ["2025", "2026", "2027"],
                 selectedYear: "2026",
                 instituteTagline: "Class 7th to 12th • Boys & Girls (Sec A & B) • Auto ID Card, Test Rank & 7-Days Routine",
@@ -1464,8 +1464,11 @@
                 memoriesShowcase: []
             };
 
-           var urlRoomForKey = (new URLSearchParams(window.location.search || '').get('room') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-var STORAGE_KEY = 'savitri_institute_portal_v7' + (urlRoomForKey ? '_' + urlRoomForKey : '');
+           function normalizeRoomCode(raw) {
+               return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+           }
+           var urlRoomForKey = normalizeRoomCode(new URLSearchParams(window.location.search || '').get('room'));
+           var STORAGE_KEY = 'savitri_institute_portal_v7' + (urlRoomForKey ? '_' + urlRoomForKey : '_default');
 
             var memoryStorageFallback = null;
             var currentUserRole = 'admin';
@@ -1492,7 +1495,9 @@ var STORAGE_KEY = 'savitri_institute_portal_v7' + (urlRoomForKey ? '_' + urlRoom
             var cloudPushTimer = null;
 
             function getActiveSyncRoom() {
-                return (appData && appData.syncRoomId ? appData.syncRoomId : 'savitri26').replace(/[^a-zA-Z0-9_-]/g, '') || 'savitri26';
+                var fromUrl = normalizeRoomCode(new URLSearchParams(window.location.search || '').get('room'));
+                var fromData = normalizeRoomCode(appData && appData.syncRoomId);
+                return fromUrl || fromData || 'bharatlal27';
             }
 
             function ensureAppDataIntegrity() {
@@ -1527,15 +1532,22 @@ var STORAGE_KEY = 'savitri_institute_portal_v7' + (urlRoomForKey ? '_' + urlRoom
             }
             window.pushDataToCloudNow = pushDataToCloudNow;
 
+            var activeCloudFetchController = null;
             function pullDataFromCloudOnLoad() {
-                                var isCleanModeUrl = new URLSearchParams(window.location.search || '').get('mode') === 'clean';
-                if (isCleanModeUrl && !safeGetStorage('savitri_clean_init_' + getActiveSyncRoom())) {
-                    safeSetStorage('savitri_clean_init_' + getActiveSyncRoom(), '1');
+                var room = getActiveSyncRoom();
+                if (appData) appData.syncRoomId = room;
+                if (activeCloudFetchController && typeof activeCloudFetchController.abort === 'function') {
+                    try { activeCloudFetchController.abort(); } catch (e) {}
+                }
+                activeCloudFetchController = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+                var isCleanModeUrl = new URLSearchParams(window.location.search || '').get('mode') === 'clean';
+                if (isCleanModeUrl && !safeGetStorage('savitri_clean_init_' + room)) {
+                    safeSetStorage('savitri_clean_init_' + room, '1');
                     pushDataToCloudNow();
                     return;
                 }
-                var room = getActiveSyncRoom();
                 fetch(FIREBASE_DB_URL + '/rooms/' + encodeURIComponent(room) + '.json?t=' + Date.now(), {
+                    signal: activeCloudFetchController ? activeCloudFetchController.signal : undefined,
                     cache: 'no-store'
                 }).then(function (res) {
                     return res.json();
@@ -1655,11 +1667,14 @@ var STORAGE_KEY = 'savitri_institute_portal_v7' + (urlRoomForKey ? '_' + urlRoom
                 try {
                     var params = new URLSearchParams(window.location.search || '');
                     var cName = (params.get('client') || '').trim();
-                    var room = (params.get('room') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+                    var room = normalizeRoomCode(params.get('room'));
                     var mode = (params.get('mode') || '').trim();
                     var role = (params.get('role') || '').trim().toLowerCase();
                     if (cName) appData.instituteName = cName;
-                    if (room) appData.syncRoomId = room;
+                    if (room) {
+                        appData.syncRoomId = room;
+                        STORAGE_KEY = 'savitri_institute_portal_v7_' + room;
+                    }
                     if (mode === 'clean' && !safeGetStorage('savitri_clean_init_' + (room || cName))) {
                         appData.students = [];
                         appData.teachers = [];
@@ -2050,9 +2065,8 @@ if (resetBtn) {
             };
 
             window.openClassView = function (cls, preWing, preSec) {
-                window.currentSelectedClass = currentSelectedClass;
-
                 currentSelectedClass = cls;
+                window.currentSelectedClass = cls;
                 currentClassWingFilter = preWing || (currentHomeWingFilter !== 'all' ? currentHomeWingFilter : 'all');
                 currentClassSectionFilter = preSec || 'all';
                 window.switchView('class-students'); renderStudentList();
@@ -2832,9 +2846,24 @@ if (resetBtn) {
                 window.openModal('cloudSyncModal');
             };
             window.saveAndConnectSyncRoom = function () {
-                appData.syncRoomId = document.getElementById('syncRoomIdInput').value.trim() || 'savitri26';
-                document.getElementById('cloudSyncHeaderBtn').textContent = '☁️ Live Sync: ' + appData.syncRoomId;
-                saveAppData(); pullDataFromCloudOnLoad(); window.closeModal('cloudSyncModal'); showToast('Connected to room: ' + appData.syncRoomId, 'success');
+                var normRoom = normalizeRoomCode(document.getElementById('syncRoomIdInput').value) || 'bharatlal27';
+                clearTimeout(cloudPushTimer);
+                STORAGE_KEY = 'savitri_institute_portal_v7_' + normRoom;
+                var existingRaw = safeGetStorage(STORAGE_KEY);
+                if (existingRaw) {
+                    try {
+                        var parsed = JSON.parse(existingRaw);
+                        if (parsed && typeof parsed === 'object') appData = parsed;
+                    } catch (e) {}
+                }
+                appData.syncRoomId = normRoom;
+                ensureAppDataIntegrity();
+                document.getElementById('syncRoomIdInput').value = normRoom;
+                document.getElementById('cloudSyncHeaderBtn').textContent = '☁️ Live Sync: ' + normRoom;
+                safeSetStorage(STORAGE_KEY, JSON.stringify(appData));
+                pullDataFromCloudOnLoad();
+                window.closeModal('cloudSyncModal');
+                showToast('Connected to room: ' + normRoom, 'success');
             };
             window.openClientOnboardingWizard = function () { window.openModal('clientOnboardingModal'); };
             window.completeClientOnboarding = function (event) {
@@ -2848,13 +2877,13 @@ if (resetBtn) {
             window.openSendClientLiveLinkModal = function () {
                 document.getElementById('clientShareCoachingName').value = appData.instituteName || 'SAVITRI INSTITUTE';
                 document.getElementById('clientSharePhoneInput').value = '';
-                document.getElementById('clientShareRoomInput').value = appData.syncRoomId || 'savitri26';
+                document.getElementById('clientShareRoomInput').value = appData.syncRoomId || 'bharatlal27';
                 document.getElementById('clientShareModeSelect').value = 'demo';
                 window.refreshClientSharePreview(); window.openModal('sendClientLiveLinkModal');
             };
             window.refreshClientSharePreview = function () {
                 var cName = (document.getElementById('clientShareCoachingName').value || '').trim() || 'SAVITRI INSTITUTE';
-                var room = (document.getElementById('clientShareRoomInput').value || 'savitri26').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'savitri26';
+                var room = normalizeRoomCode(document.getElementById('clientShareRoomInput').value) || 'bharatlal27';
                 var mode = document.getElementById('clientShareModeSelect').value || 'demo';
                 var baseUrl = window.location.href.split('?')[0].split('#')[0];
                 var q = [];
@@ -2914,3 +2943,4 @@ if (resetBtn) {
     </script>
 </body>
 </html>
+
