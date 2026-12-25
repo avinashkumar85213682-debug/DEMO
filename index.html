@@ -335,7 +335,7 @@
                     <button type="button" id="roleToggleBtn" class="btn btn-purple btn-sm" style="font-weight:800;" onclick="toggleRoleSwitchModal()">🛡️ Admin Mode</button>
                     <button type="button" class="btn btn-emerald btn-sm admin-only-el" style="font-weight:800; box-shadow:0 3px 10px rgba(5,150,105,0.32);" onclick="openSendClientLiveLinkModal()">📲 Client / Teacher लिंक भेजें</button>
                     <button type="button" class="btn btn-soft-indigo btn-sm admin-only-el" onclick="openClientOnboardingWizard()">🚀 New Setup</button>
-                    <button type="button" id="cloudSyncHeaderBtn" class="btn btn-soft-emerald btn-sm admin-only-el" onclick="openCloudSyncModal()">☁️ Live Sync: bharatlal27</button>
+                    <button type="button" id="cloudSyncHeaderBtn" class="btn btn-soft-emerald btn-sm admin-only-el" onclick="openCloudSyncModal()">☁️ Live Sync: demo1</button>
                     <button type="button" class="btn btn-soft btn-sm admin-only-el" onclick="exportBackupJSON()">⬇ Backup</button>
                     <label class="btn btn-soft btn-sm admin-only-el" style="cursor:pointer;">
                         ⬆ Restore
@@ -1162,7 +1162,7 @@
         <div class="modal-card sm">
             <div class="modal-hero"><button type="button" class="modal-close" onclick="closeModal('cloudSyncModal')">✕</button><h3 style="font-size:1.15rem; font-weight:800;">☁️ Savitri Live Cloud Sync</h3></div>
             <div class="modal-body">
-                <div class="form-group"><label>Cloud Room Code</label><input type="text" id="syncRoomIdInput" class="input-control" value="bharatlal27"></div>
+                <div class="form-group"><label>Cloud Room Code</label><input type="text" id="syncRoomIdInput" class="input-control" value="demo1"></div>
                 <div style="display:flex; gap:8px;">
                     <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveAndConnectSyncRoom()">🔗 Connect Room</button>
                     <button type="button" class="btn btn-emerald" style="flex:1;" onclick="pushDataToCloudNow()">⬆️ Push Now</button>
@@ -1195,7 +1195,7 @@
                 <div class="form-grid">
                     <div class="form-group"><label>Coaching Name *</label><input type="text" id="clientShareCoachingName" class="input-control" oninput="refreshClientSharePreview()"></div>
                     <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="clientSharePhoneInput" class="input-control" placeholder="e.g. 9876543210"></div>
-                    <div class="form-group"><label>Cloud Room Code</label><input type="text" id="clientShareRoomInput" class="input-control" value="bharatlal27" oninput="refreshClientSharePreview()"></div>
+                    <div class="form-group"><label>Cloud Room Code</label><input type="text" id="clientShareRoomInput" class="input-control" value="demo1" oninput="refreshClientSharePreview()"></div>
                     <div class="form-group">
                         <label>Link Mode</label>
                         <select id="clientShareModeSelect" class="input-control" onchange="refreshClientSharePreview()">
@@ -1445,7 +1445,7 @@
             var DEFAULT_DATA = {
                 instituteName: "SAVITRI INSTITUTE",
                 instituteLogo: "",
-                syncRoomId: "bharatlal27",
+                syncRoomId: "demo1",
                 academicYears: ["2025", "2026", "2027"],
                 selectedYear: "2026",
                 instituteTagline: "Class 7th to 12th • Boys & Girls (Sec A & B) • Auto ID Card, Test Rank & 7-Days Routine",
@@ -1497,7 +1497,7 @@
             function getActiveSyncRoom() {
                 var fromUrl = normalizeRoomCode(new URLSearchParams(window.location.search || '').get('room'));
                 var fromData = normalizeRoomCode(appData && appData.syncRoomId);
-                return fromUrl || fromData || 'bharatlal27';
+                return fromUrl || fromData || 'demo1';
             }
 
             function ensureAppDataIntegrity() {
@@ -2846,7 +2846,7 @@ if (resetBtn) {
                 window.openModal('cloudSyncModal');
             };
             window.saveAndConnectSyncRoom = function () {
-                var normRoom = normalizeRoomCode(document.getElementById('syncRoomIdInput').value) || 'bharatlal27';
+                var normRoom = normalizeRoomCode(document.getElementById('syncRoomIdInput').value) || 'demo1';
                 clearTimeout(cloudPushTimer);
                 STORAGE_KEY = 'savitri_institute_portal_v7_' + normRoom;
                 var existingRaw = safeGetStorage(STORAGE_KEY);
@@ -2877,13 +2877,13 @@ if (resetBtn) {
             window.openSendClientLiveLinkModal = function () {
                 document.getElementById('clientShareCoachingName').value = appData.instituteName || 'SAVITRI INSTITUTE';
                 document.getElementById('clientSharePhoneInput').value = '';
-                document.getElementById('clientShareRoomInput').value = appData.syncRoomId || 'bharatlal27';
+                document.getElementById('clientShareRoomInput').value = appData.syncRoomId || 'demo1';
                 document.getElementById('clientShareModeSelect').value = 'demo';
                 window.refreshClientSharePreview(); window.openModal('sendClientLiveLinkModal');
             };
             window.refreshClientSharePreview = function () {
                 var cName = (document.getElementById('clientShareCoachingName').value || '').trim() || 'SAVITRI INSTITUTE';
-                var room = normalizeRoomCode(document.getElementById('clientShareRoomInput').value) || 'bharatlal27';
+                var room = normalizeRoomCode(document.getElementById('clientShareRoomInput').value) || 'demo1';
                 var mode = document.getElementById('clientShareModeSelect').value || 'demo';
                 var baseUrl = window.location.href.split('?')[0].split('#')[0];
                 var q = [];
