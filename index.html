@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAVITRI INSTITUTE — Complete Coaching Portal (Class 7th–12th)</title>
-<meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#4f46e5">
 
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -327,7 +327,6 @@
                     <button type="button" id="nav-reminders" class="nav-btn admin-only-el" onclick="switchView('reminders')">🔔 Reminders <span id="nav-due-count" class="pill-count amber">0</span></button>
                     <button type="button" id="nav-expenses" class="nav-btn admin-only-el" onclick="switchView('expenses')">💸 खर्च</button>
                     <button type="button" id="nav-excel" class="nav-btn admin-only-el" onclick="switchView('excel')">📊 Excel/CSV</button>
-                    
                 </nav>
 
                 <div class="header-actions">
@@ -487,12 +486,6 @@
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <select id="routineClassFilterSelect" class="input-control" onchange="renderDedicatedRoutineView()">
                         <option value="all">All Classes (7th–12th)</option>
-                        <option value="7th">Class 7th</option>
-                        <option value="8th">Class 8th</option>
-                        <option value="9th">Class 9th</option>
-                        <option value="10th">Class 10th</option>
-                        <option value="11th">Class 11th</option>
-                        <option value="12th">Class 12th</option>
                     </select>
                     <button type="button" class="btn btn-primary btn-sm" onclick="openAddRoutineModal()">+ Add / Edit Class Routine</button>
                     <button type="button" class="btn btn-soft btn-sm admin-only-el" onclick="switchView('dashboard')">← Home</button>
@@ -512,12 +505,6 @@
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                     <select id="testsViewClassFilter" class="input-control" onchange="renderDedicatedTestsView()">
                         <option value="all">All Classes (7th–12th)</option>
-                        <option value="7th">Class 7th</option>
-                        <option value="8th">Class 8th</option>
-                        <option value="9th">Class 9th</option>
-                        <option value="10th">Class 10th</option>
-                        <option value="11th">Class 11th</option>
-                        <option value="12th">Class 12th</option>
                     </select>
                     <button type="button" class="btn btn-amber btn-sm" onclick="openAddTestPaperModal(document.getElementById('testsViewClassFilter').value === 'all' ? '7th' : document.getElementById('testsViewClassFilter').value)">+ Add Test Paper</button>
                     <button type="button" class="btn btn-soft btn-sm admin-only-el" onclick="switchView('dashboard')">← Home</button>
@@ -543,7 +530,6 @@
                     <button type="button" id="tab-class-12th" class="class-pill-btn" onclick="openClassView('12th')">12th</button>
                 </div>
                 <button type="button" class="btn btn-primary btn-sm" onclick="openAddStudentModal(window.currentSelectedClass || '7th')">+ Add Student (<span id="addBtnClassLabel">7th</span>)</button>
-
             </div>
 
             <div class="batch-switcher-bar">
@@ -562,12 +548,10 @@
             <div class="panel" style="padding:16px 18px;">
                 <div class="section-header" style="margin-bottom:10px;">
                     <div>
-                        <h3 class="section-title">📝 Class <span class="dyn-cls-lbl">7th</span> Monthly &amp; Yearly Test Papers (इस कक्षा के टेस्ट पेपर व रैंक)</h3>
-                        <p class="section-desc">इस कक्षा में किस विषय का टेस्ट हुआ है — मार्क्स भरें या नया टेस्ट पेपर जोड़ें (Top 3 / 75%+ छात्रों का नाम Blink करेगा ✨)</p>
+                        <h3 class="section-title">📝 Class <span class="dyn-cls-lbl">7th</span> Monthly &amp; Yearly Test Papers</h3>
+                        <p class="section-desc">इस कक्षा में किस विषय का टेस्ट हुआ है — मार्क्स भरें या नया टेस्ट पेपर जोड़ें</p>
                     </div>
-                  <button type="button" class="btn btn-amber btn-sm" onclick="openAddTestPaperModal(window.currentSelectedClass || '7th')">+ Add Test Paper (Class <span class="dyn-cls-lbl">7th</span>)</button>
-
-
+                    <button type="button" class="btn btn-amber btn-sm" onclick="openAddTestPaperModal(window.currentSelectedClass || '7th')">+ Add Test Paper (Class <span class="dyn-cls-lbl">7th</span>)</button>
                 </div>
                 <div id="classWiseTestPapersContainer" class="cards-grid"></div>
             </div>
@@ -625,14 +609,7 @@
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                     <select id="attendanceYearSelect" class="input-control" onchange="renderAttendanceView()"></select>
                     <input type="date" id="attendanceDateInput" class="input-control" onchange="renderAttendanceView()">
-                    <select id="attendanceClassSelect" class="input-control" onchange="renderAttendanceView()">
-                        <option value="7th">Class 7th</option>
-                        <option value="8th">Class 8th</option>
-                        <option value="9th">Class 9th</option>
-                        <option value="10th">Class 10th</option>
-                        <option value="11th">Class 11th</option>
-                        <option value="12th">Class 12th</option>
-                    </select>
+                    <select id="attendanceClassSelect" class="input-control" onchange="renderAttendanceView()"></select>
                     <select id="attendanceWingSelect" class="input-control" onchange="renderAttendanceView()">
                         <option value="all">Boys &amp; Girls</option>
                         <option value="Boys">Boys Only</option>
@@ -640,11 +617,9 @@
                     </select>
                     <select id="attendanceSectionSelect" class="input-control" onchange="renderAttendanceView()">
                         <option value="all">All Sections</option>
-                        <option value="A">Section A</option>
-                        <option value="B">Section B</option>
                     </select>
                     <button type="button" class="btn btn-emerald btn-sm" onclick="markAllClassPresent()">✓ Mark All Present</button>
-                    <button type="button" class="btn btn-amber btn-sm" style="font-weight:800;" onclick="sendAbsentAlertToAllToday()">🚀 1-Click Send Absent Alert (Only Absent)</button>
+                    <button type="button" class="btn btn-amber btn-sm" style="font-weight:800;" onclick="sendAbsentAlertToAllToday()">🚀 1-Click Send Absent Alert</button>
                     <button type="button" class="btn btn-soft-indigo btn-sm" onclick="copyAllAbsentMessagesToday()">📋 Copy Absent Msg</button>
                 </div>
             </div>
@@ -653,8 +628,8 @@
             <div class="panel" style="margin-top:16px;">
                 <div class="panel-header">
                     <div>
-                        <h3 class="section-title">📅 Daily-Wise Attendance History (तारीख के अनुसार Present / Absent रिपोर्ट)</h3>
-                        <p class="section-desc">किस तारीख को कितने छात्र Present और कितने Absent थे — किसी भी तारीख पर क्लिक करके उसकी पूरी हाजिरी देखें</p>
+                        <h3 class="section-title">📅 Daily-Wise Attendance History</h3>
+                        <p class="section-desc">किस तारीख को कितने छात्र Present और कितने Absent थे</p>
                     </div>
                 </div>
                 <div class="table-wrap">
@@ -682,9 +657,8 @@
                     <p class="section-desc">सभी बकाया छात्रों को एक क्लिक में WhatsApp या SMS रिमाइंडर भेजें</p>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                    <select id="reminderClassFilter" class="input-control" onchange="renderBulkRemindersView()">
-                        <option value="all">All Classes</option>
-                    </select>
+                    <select id="reminderYearFilter" class="input-control" onchange="renderBulkRemindersView()"><option value="all">All Years</option></select>
+                    <select id="reminderClassFilter" class="input-control" onchange="renderBulkRemindersView()"><option value="all">All Classes</option></select>
                     <button type="button" class="btn btn-emerald btn-sm" onclick="sendBulkFeeAlertsInOneClick()">🚀 1-Click Send Bulk Alert</button>
                     <button type="button" class="btn btn-soft-indigo btn-sm" onclick="copyAllDueReminderMessages()">📋 Copy All Msg</button>
                 </div>
@@ -699,7 +673,10 @@
                     <h2 class="section-title">💸 Coaching Expenses (मासिक खर्च)</h2>
                     <p class="section-desc">कमरे का किराया, बिजली, प्रिंटिंग और अन्य खर्चों का हिसाब</p>
                 </div>
-                <button type="button" class="btn btn-amber btn-sm" onclick="openAddExpenseModal()">+ Add Expense</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <select id="expenseYearFilter" class="input-control" onchange="renderExpensesView()"></select>
+                    <button type="button" class="btn btn-amber btn-sm" onclick="openAddExpenseModal()">+ Add Expense</button>
+                </div>
             </div>
             <div class="panel">
                 <div class="table-wrap">
@@ -725,15 +702,14 @@
             <div class="toolbar-bar">
                 <div>
                     <h2 class="section-title">📊 Excel / CSV Export &amp; Import</h2>
-                    <p class="section-desc">सभी छात्रों का डेटा और सालाना टेस्ट रैंक Excel/CSV में डाउनलोड करें</p>
+                    <p class="section-desc">सभी छात्रों का डेटा Excel/CSV में डाउनलोड करें</p>
                 </div>
                 <button type="button" class="btn btn-emerald btn-sm" onclick="exportAllStudentsToCSV()">📤 Export All Students CSV</button>
             </div>
         </div>
+    </main>
 
-        </main>
-
-    <!-- MODALS -->
+    <!-- MODALS (Same structure as your file) -->
     <div id="studentBiodataModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('studentBiodataModal')">
         <div class="modal-card">
             <div class="modal-hero">
@@ -806,7 +782,7 @@
     <div id="studentFormModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('studentFormModal')">
         <div class="modal-card">
             <div class="panel-header">
-                <h3 id="studentFormTitle" style="font-size:1.05rem; font-weight:800;">Add New Student (Auto ID Card &amp; Group Join)</h3>
+                <h3 id="studentFormTitle" style="font-size:1.05rem; font-weight:800;">Add New Student</h3>
                 <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('studentFormModal')">✕</button>
             </div>
             <form id="studentForm" onsubmit="saveStudentForm(event)" class="modal-body">
@@ -815,7 +791,7 @@
                 <div style="display:flex; align-items:center; gap:14px; background:var(--bg-subtle); padding:12px; border-radius:14px; border:1px solid var(--border-color);">
                     <div id="studentPhotoPreviewBox" style="width:62px; height:62px; border-radius:14px; background:#e0e7ff; color:#3730a3; display:flex; align-items:center; justify-content:center; font-weight:800; overflow:hidden; border:1px solid #c7d2fe;">PHOTO</div>
                     <div style="display:flex; flex-direction:column; gap:5px;">
-                        <strong style="font-size:0.84rem;">Student Photo (Auto ID Card पर लगेगी)</strong>
+                        <strong style="font-size:0.84rem;">Student Photo</strong>
                         <label class="btn btn-primary btn-sm" style="width:fit-content; cursor:pointer;">
                             📷 Upload / Change Photo
                             <input type="file" accept="image/*" style="display:none;" onchange="handlePersonPhotoUpload(event, 'student')">
@@ -825,9 +801,9 @@
                 <div class="form-grid">
                     <div class="form-group full"><label>Student Full Name *</label><input type="text" id="formStudentName" class="input-control" required></div>
                     <div class="form-group"><label>Academic Year *</label><select id="formStudentYear" class="input-control"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
-                    <div class="form-group"><label>Class *</label><select id="formStudentClass" class="input-control"><option value="7th">Class 7th</option><option value="8th">Class 8th</option><option value="9th">Class 9th</option><option value="10th">Class 10th</option><option value="11th">Class 11th</option><option value="12th">Class 12th</option></select></div>
+                    <div class="form-group"><label>Class *</label><select id="formStudentClass" class="input-control"></select></div>
                     <div class="form-group"><label>Batch Wing *</label><select id="formStudentGender" class="input-control"><option value="Boys">👦 Boys Batch</option><option value="Girls">👧 Girls Batch</option></select></div>
-                    <div class="form-group"><label>Section *</label><select id="formStudentSection" class="input-control"><option value="A">Section A</option><option value="B">Section B</option></select></div>
+                    <div class="form-group"><label>Section *</label><select id="formStudentSection" class="input-control"></select></div>
                     <div class="form-group"><label>Roll Number *</label><input type="text" id="formStudentRoll" class="input-control" required></div>
                     <div class="form-group"><label>Mobile / WhatsApp *</label><input type="tel" id="formStudentMobile" class="input-control" required></div>
                     <div class="form-group"><label>Father's Name *</label><input type="text" id="formFatherName" class="input-control" required></div>
@@ -839,7 +815,7 @@
                     <div class="form-group full" style="background:#ecfdf5; padding:10px 12px; border-radius:10px; border:1px solid #a7f3d0; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
                         <label style="display:flex; align-items:center; gap:8px; color:#065f46; font-size:0.8rem; font-weight:800; cursor:pointer;">
                             <input type="checkbox" id="formAutoJoinWaGroup" checked style="width:16px; height:16px;">
-                            💬 Save करते ही छात्र को Automatic WhatsApp Group में जुड़ने का लिंक भेजें
+                            💬 Save करते ही छात्र को Automatic WhatsApp Group लिंक भेजें
                         </label>
                         <button type="button" class="btn btn-soft-emerald btn-sm" onclick="openWhatsAppGroupSettingsModal()">⚙️ Group Link</button>
                     </div>
@@ -901,7 +877,7 @@
                 <div style="display:flex; align-items:center; gap:14px; background:var(--bg-subtle); padding:12px; border-radius:14px; border:1px solid var(--border-color);">
                     <div id="teacherPhotoPreviewBox" style="width:62px; height:62px; border-radius:14px; background:#f5f3ff; color:#6d28d9; display:flex; align-items:center; justify-content:center; font-weight:800; overflow:hidden; border:1px solid #ddd6fe;">PHOTO</div>
                     <div style="display:flex; flex-direction:column; gap:5px;">
-                        <strong style="font-size:0.84rem;">Teacher Photo (Auto Staff ID Card पर लगेगी)</strong>
+                        <strong style="font-size:0.84rem;">Teacher Photo</strong>
                         <label class="btn btn-purple btn-sm" style="width:fit-content; cursor:pointer;">
                             📷 Upload / Change Photo
                             <input type="file" accept="image/*" style="display:none;" onchange="handlePersonPhotoUpload(event, 'teacher')">
@@ -942,7 +918,7 @@
     <div id="routineFormModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('routineFormModal')">
         <div class="modal-card sm">
             <div class="panel-header">
-                <h3 style="font-size:1rem; font-weight:800;">📅 Add / Edit Class Routine (45 Min Period)</h3>
+                <h3 style="font-size:1rem; font-weight:800;">📅 Add / Edit Class Routine</h3>
                 <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('routineFormModal')">✕</button>
             </div>
             <form onsubmit="saveRoutineForm(event)" class="modal-body">
@@ -956,14 +932,7 @@
                             <option value="Friday">Friday</option><option value="Saturday">Saturday</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>Class *</label>
-                        <select id="formRoutineClass" class="input-control">
-                            <option value="7th">Class 7th</option><option value="8th">Class 8th</option>
-                            <option value="9th">Class 9th</option><option value="10th">Class 10th</option>
-                            <option value="11th">Class 11th</option><option value="12th">Class 12th</option>
-                        </select>
-                    </div>
+                    <div class="form-group"><label>Class *</label><select id="formRoutineClass" class="input-control"></select></div>
                     <div class="form-group full">
                         <label>Period &amp; 45-Min Timing *</label>
                         <select id="formRoutineTime" class="input-control">
@@ -972,7 +941,7 @@
                             <option value="Period 3 • 09:00 AM – 09:45 AM (45 Min)">Period 3 • 09:00 AM – 09:45 AM (45 Min)</option>
                         </select>
                     </div>
-                    <div class="form-group"><label>Subject *</label><input type="text" id="formRoutineSubject" class="input-control" required placeholder="e.g. Mathematics"></div>
+                    <div class="form-group"><label>Subject *</label><input type="text" id="formRoutineSubject" class="input-control" required></div>
                     <div class="form-group"><label>Teacher *</label><select id="formRoutineTeacher" class="input-control"></select></div>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:8px;">
@@ -995,20 +964,13 @@
                 <input type="hidden" id="formTestFileName">
                 <input type="hidden" id="formTestFileType">
                 <div class="form-grid">
-                    <div class="form-group">
-                        <label>Class *</label>
-                        <select id="formTestClass" class="input-control">
-                            <option value="7th">Class 7th</option><option value="8th">Class 8th</option>
-                            <option value="9th">Class 9th</option><option value="10th">Class 10th</option>
-                            <option value="11th">Class 11th</option><option value="12th">Class 12th</option>
-                        </select>
-                    </div>
+                    <div class="form-group"><label>Class *</label><select id="formTestClass" class="input-control"></select></div>
                     <div class="form-group"><label>Subject *</label><input type="text" id="formTestSubject" class="input-control" required></div>
                     <div class="form-group full"><label>Test Title *</label><input type="text" id="formTestTitle" class="input-control" required></div>
                     <div class="form-group"><label>Exam Date *</label><input type="date" id="formTestDate" class="input-control" required></div>
                     <div class="form-group"><label>Full Marks *</label><input type="number" id="formTestMaxMarks" class="input-control" required value="50" min="5"></div>
                     <div class="form-group full">
-                        <label>Attach Test Paper PDF / Image (प्रश्न पत्र PDF या फोटो जोड़ें)</label>
+                        <label>Attach Test Paper PDF / Image</label>
                         <input type="file" id="formTestFileInput" accept="application/pdf,image/*" class="input-control" onchange="handleTestPaperFileUpload(event)">
                         <div id="formTestFilePreview" style="font-size:0.74rem; color:var(--emerald-dark); font-weight:700; margin-top:4px;"></div>
                     </div>
@@ -1048,7 +1010,7 @@
             </div>
             <div class="modal-body">
                 <div style="background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                    <label style="font-size:0.78rem; font-weight:800; display:block; margin-bottom:6px;">नया Class जोड़ें (जैसे: 6th, Nursery, UKG, BCA):</label>
+                    <label style="font-size:0.78rem; font-weight:800; display:block; margin-bottom:6px;">नया Class जोड़ें:</label>
                     <div style="display:flex; gap:8px;">
                         <input type="text" id="newClassInput" class="input-control" style="flex:1;" placeholder="e.g. 6th">
                         <button type="button" class="btn btn-primary btn-sm" onclick="addNewCustomClass()">+ Add Class</button>
@@ -1056,7 +1018,7 @@
                     <div id="manageClassesBadges" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;"></div>
                 </div>
                 <div style="background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                    <label style="font-size:0.78rem; font-weight:800; display:block; margin-bottom:6px;">नया Section जोड़ें (जैसे: C, D, Morning):</label>
+                    <label style="font-size:0.78rem; font-weight:800; display:block; margin-bottom:6px;">नया Section जोड़ें:</label>
                     <div style="display:flex; gap:8px;">
                         <input type="text" id="newSectionInput" class="input-control" style="flex:1;" placeholder="e.g. C">
                         <button type="button" class="btn btn-emerald btn-sm" onclick="addNewCustomSection()">+ Add Section</button>
@@ -1175,6 +1137,7 @@
             <div class="modal-hero"><button type="button" class="modal-close" onclick="closeModal('clientOnboardingModal')">✕</button><h3 style="font-size:1.15rem; font-weight:800;">🚀 Quick New Setup</h3></div>
             <form onsubmit="completeClientOnboarding(event)" class="modal-body">
                 <div class="form-group"><label>Institute Name *</label><input type="text" id="wizCoachingName" class="input-control" value="SAVITRI INSTITUTE" required></div>
+                <div class="form-group"><label>Client Room ID *</label><input type="text" id="wizRoomId" class="input-control" placeholder="e.g. client2_harnatand" required></div>
                 <div class="form-group"><label>Address *</label><input type="text" id="wizAddress" class="input-control" required></div>
                 <div class="form-group"><label>Phone *</label><input type="tel" id="wizPhone" class="input-control" required></div>
                 <div class="form-group"><label>Data Mode</label><select id="wizDataMode" class="input-control"><option value="clean">Empty Fresh Start</option></select></div>
@@ -1350,97 +1313,6 @@
                 return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
             }
 
-            function buildInitial102Students() {
-                var boysNames = ["Aarav Kumar", "Rohan Das", "Aditya Raj", "Vikram Sinha", "Aman Yadav", "Vivek Mahto", "Abhishek Mishra", "Harsh Vardhan", "Rahul Ranjan", "Utkarsh Pandey", "Rishabh Raj", "Shubham Kumar", "Kunal Kishore", "Prince Raj", "Ayush Tiwari", "Gaurav Paswan", "Siddharth Verma"];
-                var girlsNames = ["Ananya Kumari", "Kavya Mishra", "Priya Sharma", "Neha Gupta", "Riya Kumari", "Sakshi Verma", "Kajal Kumari", "Nandini Singh", "Shreya Singh", "Divya Bharti", "Soni Kumari", "Anushka Sinha", "Pallavi Kumari", "Pragya Jha", "Nikita Kumari", "Pooja Kumari", "Swati Kumari"];
-                var fathers = ["Manoj Kumar", "Rakesh Singh", "Suresh Das", "Alok Verma", "Devendra Mishra", "Dinesh Sharma", "Santosh Prasad", "Anil Gupta", "Pankaj Sinha", "Mukesh Yadav", "Ramesh Verma", "Vinod Yadav", "Deepak Thakur", "Subhash Mahto", "Prakash Mishra", "Sanjay Kumar", "Ashok Ranjan"];
-                var list = [], idx = 1;
-                CLASSES.forEach(function (cls, cIdx) {
-                    var baseFee = 5000 + (cIdx * 1200);
-                    var rollPrefix = cls.replace('th', '');
-                    for (var i = 0; i < 17; i++) {
-                        var isGirl = i % 2 === 1;
-                        var gender = isGirl ? 'Girls' : 'Boys';
-                        var section = (i % 4 < 2) ? 'A' : 'B';
-                        var name = isGirl ? girlsNames[(i + cIdx) % girlsNames.length] : boysNames[(i + cIdx) % boysNames.length];
-                        var initials = name.split(' ').map(function (p) { return p[0]; }).join('').slice(0, 2).toUpperCase();
-                        var paid = (i % 3 === 0) ? baseFee : Math.round(baseFee * 0.6);
-                        var isTopper = (i === 0 || i === 1 || i === 2);
-                        list.push({
-                            id: 's' + idx, academicYear: '2026', name: name, gender: gender, section: section,
-                            className: cls, rollNo: rollPrefix + String(i + 1).padStart(2, '0'),
-                            fatherName: fathers[(i + cIdx) % fathers.length], motherName: 'Sunita Devi',
-                            mobile: '98765' + String(10000 + idx), schoolName: 'Savitri Model High School',
-                            address: 'Main Station Road, Ward ' + ((i % 10) + 1),
-                            totalFee: baseFee, paidFee: paid,
-                            photo: makeAvatarSVG(initials, isGirl ? '#fce7f3' : '#dbeafe', isGirl ? '#be185d' : '#1d4ed8'),
-                            examResults: [
-                                { testId: 'tp_' + cls + '_1', marks: isTopper ? (47 - i) : (32 + (i % 11)) },
-                                { testId: 'tp_' + cls + '_2', marks: isTopper ? (48 - i) : (30 + ((i * 2) % 13)) }
-                            ]
-                        });
-                        idx++;
-                    }
-                });
-                return list;
-            }
-
-            function buildInitial6DayRoutines() {
-                var activeDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-                var planByClass = {
-                    '7th': [
-                        { time: 'Period 1 • 07:30 AM – 08:15 AM (45 Min)', subject: 'Mathematics', teacher: 'Mr. Alok Ranjan' },
-                        { time: 'Period 2 • 08:15 AM – 09:00 AM (45 Min)', subject: 'General Science', teacher: 'Dr. Kavita Singh' },
-                        { time: 'Period 3 • 09:00 AM – 09:45 AM (45 Min)', subject: 'English Grammar', teacher: 'Ms. Neha Kumari' }
-                    ],
-                    '8th': [
-                        { time: 'Period 1 • 07:30 AM – 08:15 AM (45 Min)', subject: 'Science & Tech', teacher: 'Dr. Kavita Singh' },
-                        { time: 'Period 2 • 08:15 AM – 09:00 AM (45 Min)', subject: 'Mathematics', teacher: 'Mr. Alok Ranjan' },
-                        { time: 'Period 3 • 09:00 AM – 09:45 AM (45 Min)', subject: 'Social Science', teacher: 'Mrs. Sunita Sharma' }
-                    ],
-                    '9th': [
-                        { time: 'Period 1 • 07:30 AM – 08:15 AM (45 Min)', subject: 'Mathematics', teacher: 'Prof. Rajesh Verma' },
-                        { time: 'Period 2 • 08:15 AM – 09:00 AM (45 Min)', subject: 'Physics', teacher: 'Mr. Saurabh Tiwari' },
-                        { time: 'Period 3 • 09:00 AM – 09:45 AM (45 Min)', subject: 'Chemistry', teacher: 'Dr. Kavita Singh' }
-                    ],
-                    '10th': [
-                        { time: 'Period 1 • 07:30 AM – 08:15 AM (45 Min)', subject: 'Board Maths', teacher: 'Prof. Rajesh Verma' },
-                        { time: 'Period 2 • 08:15 AM – 09:00 AM (45 Min)', subject: 'Board Science', teacher: 'Mr. Saurabh Tiwari' },
-                        { time: 'Period 3 • 09:00 AM – 09:45 AM (45 Min)', subject: 'English & SST', teacher: 'Ms. Neha Kumari' }
-                    ],
-                    '11th': [
-                        { time: 'Period 1 • 07:30 AM – 08:15 AM (45 Min)', subject: 'Physics (11th)', teacher: 'Mr. Saurabh Tiwari' },
-                        { time: 'Period 2 • 08:15 AM – 09:00 AM (45 Min)', subject: 'Chemistry (11th)', teacher: 'Dr. Kavita Singh' },
-                        { time: 'Period 3 • 09:00 AM – 09:45 AM (45 Min)', subject: 'Maths / Biology', teacher: 'Dr. Priya Nair' }
-                    ],
-                    '12th': [
-                        { time: 'Period 1 • 07:30 AM – 08:15 AM (45 Min)', subject: 'Calculus & Maths', teacher: 'Prof. Rajesh Verma' },
-                        { time: 'Period 2 • 08:15 AM – 09:00 AM (45 Min)', subject: 'Organic Chemistry', teacher: 'Dr. Kavita Singh' },
-                        { time: 'Period 3 • 09:00 AM – 09:45 AM (45 Min)', subject: 'Physics / Hindi-Eng', teacher: 'Mr. Vikash Pandey' }
-                    ]
-                };
-                var rows = [], rId = 1;
-                activeDays.forEach(function (day, dIdx) {
-                    CLASSES.forEach(function (cls) {
-                        var subjects = planByClass[cls];
-                        for (var p = 0; p < 3; p++) {
-                            var item = subjects[(p + dIdx) % 3];
-                            rows.push({ id: 'rt_' + (rId++), day: day, className: cls, time: subjects[p].time, subject: item.subject, teacher: item.teacher });
-                        }
-                    });
-                });
-                return rows;
-            }
-
-            function buildInitialTestPapers() {
-                var arr = [];
-                CLASSES.forEach(function (cls) {
-                    arr.push({ id: 'tp_' + cls + '_1', className: cls, subject: 'Mathematics', title: 'Monthly Unit Test - 01', date: '2026-11-10', maxMarks: 50 });
-                    arr.push({ id: 'tp_' + cls + '_2', className: cls, subject: 'Science', title: 'Monthly Unit Test - 02', date: '2026-11-25', maxMarks: 50 });
-                });
-                return arr;
-            }
-
             var DEFAULT_DATA = {
                 instituteName: "SAVITRI INSTITUTE",
                 instituteLogo: "",
@@ -1463,13 +1335,40 @@
                 memoriesShowcase: []
             };
 
-           function normalizeRoomCode(raw) {
-               return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-           }
-           var urlRoomForKey = normalizeRoomCode(new URLSearchParams(window.location.search || '').get('room'));
-           var STORAGE_KEY = 'savitri_institute_portal_v7' + (urlRoomForKey ? '_' + urlRoomForKey : '_default');
+            function normalizeRoomCode(raw) {
+                return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+            }
 
             var memoryStorageFallback = null;
+            var lastRoomMemoryFallback = '';
+            function cloneData(obj) { return JSON.parse(JSON.stringify(obj)); }
+            function safeGetStorage(key) {
+                try { return window.localStorage ? window.localStorage.getItem(key) : memoryStorageFallback; } catch (e) { return memoryStorageFallback; }
+            }
+            function safeSetStorage(key, val) {
+                memoryStorageFallback = val;
+                try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
+            }
+            function getSavedLastRoom() {
+                try { return normalizeRoomCode((window.localStorage && window.localStorage.getItem('savitri_last_room_v7')) || lastRoomMemoryFallback); } catch (e) { return lastRoomMemoryFallback; }
+            }
+            function saveLastRoom(room) {
+                var norm = normalizeRoomCode(room);
+                if (!norm) return;
+                lastRoomMemoryFallback = norm;
+                try { if (window.localStorage) window.localStorage.setItem('savitri_last_room_v7', norm); } catch (e) {}
+            }
+
+            var urlParamsObj = new URLSearchParams(window.location.search || '');
+            var urlRoomForKey = normalizeRoomCode(urlParamsObj.get('room'));
+            var initialRoom = urlRoomForKey || getSavedLastRoom() || 'demo1';
+            saveLastRoom(initialRoom);
+
+            function getStorageKeyForRoom(room) {
+                return 'savitri_institute_portal_v7_' + (normalizeRoomCode(room) || 'demo1');
+            }
+            var STORAGE_KEY = getStorageKeyForRoom(initialRoom);
+
             var currentUserRole = 'admin';
             var currentSelectedClass = '7th';
             var currentHomeWingFilter = 'all';
@@ -1480,16 +1379,6 @@
             var activeTeacherIdForModal = null;
             var activeTestPaperIdForMarks = null;
 
-            function cloneData(obj) { return JSON.parse(JSON.stringify(obj)); }
-            function safeGetStorage(key) {
-                try { return window.localStorage ? window.localStorage.getItem(key) : memoryStorageFallback; } catch (e) { return memoryStorageFallback; }
-            }
-            function safeSetStorage(key, val) {
-                memoryStorageFallback = val;
-                try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
-            }
-
-            // --- LIVE CLOUD SYNC PATCH ---
             var MASTER_DEMO_FIREBASE_CONFIG = {
                 apiKey: "AIzaSyA8zGBRVHyJ_SbsRI5lXt-KYXuudjyKp_g",
                 authDomain: "master-demo-191d1.firebaseapp.com",
@@ -1505,7 +1394,7 @@
             function getActiveSyncRoom() {
                 var fromUrl = normalizeRoomCode(new URLSearchParams(window.location.search || '').get('room'));
                 var fromData = normalizeRoomCode(appData && appData.syncRoomId);
-                return fromUrl || fromData || 'demo1';
+                return fromUrl || fromData || getSavedLastRoom() || 'demo1';
             }
 
             function ensureAppDataIntegrity() {
@@ -1520,10 +1409,12 @@
                 if (!appData.attendance || typeof appData.attendance !== 'object') appData.attendance = {};
                 if (!Array.isArray(appData.academicYears) || appData.academicYears.length === 0) appData.academicYears = ["2025", "2026", "2027"];
                 if (!appData.selectedYear) appData.selectedYear = "2026";
+                appData.syncRoomId = getActiveSyncRoom();
             }
 
             function pushDataToCloudNow() {
                 var room = getActiveSyncRoom();
+                saveLastRoom(room);
                 var btn = document.getElementById('cloudSyncHeaderBtn');
                 if (btn) btn.textContent = '⏳ Syncing...';
                 fetch(FIREBASE_DB_URL + '/rooms/' + encodeURIComponent(room) + '.json', {
@@ -1543,17 +1434,22 @@
             var activeCloudFetchController = null;
             function pullDataFromCloudOnLoad() {
                 var room = getActiveSyncRoom();
+                saveLastRoom(room);
+                STORAGE_KEY = getStorageKeyForRoom(room);
                 if (appData) appData.syncRoomId = room;
+
                 if (activeCloudFetchController && typeof activeCloudFetchController.abort === 'function') {
                     try { activeCloudFetchController.abort(); } catch (e) {}
                 }
                 activeCloudFetchController = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+
                 var isCleanModeUrl = new URLSearchParams(window.location.search || '').get('mode') === 'clean';
                 if (isCleanModeUrl && !safeGetStorage('savitri_clean_init_' + room)) {
                     safeSetStorage('savitri_clean_init_' + room, '1');
                     pushDataToCloudNow();
                     return;
                 }
+
                 fetch(FIREBASE_DB_URL + '/rooms/' + encodeURIComponent(room) + '.json?t=' + Date.now(), {
                     signal: activeCloudFetchController ? activeCloudFetchController.signal : undefined,
                     cache: 'no-store'
@@ -1562,6 +1458,7 @@
                 }).then(function (cloud) {
                     if (cloud && typeof cloud === 'object') {
                         appData = cloud;
+                        appData.syncRoomId = room;
                         ensureAppDataIntegrity();
                         safeSetStorage(STORAGE_KEY, JSON.stringify(appData));
                         if (Array.isArray(appData.customClasses) && appData.customClasses.length) {
@@ -1589,6 +1486,9 @@
             }
 
             function saveAppData() {
+                ensureAppDataIntegrity();
+                STORAGE_KEY = getStorageKeyForRoom(appData.syncRoomId);
+                saveLastRoom(appData.syncRoomId);
                 safeSetStorage(STORAGE_KEY, JSON.stringify(appData));
                 clearTimeout(cloudPushTimer);
                 cloudPushTimer = setTimeout(pushDataToCloudNow, 400);
@@ -1599,13 +1499,15 @@
                     var raw = safeGetStorage(STORAGE_KEY);
                     if (raw) {
                         var parsed = JSON.parse(raw);
-                       if (parsed && typeof parsed === 'object') return parsed;
-
+                        if (parsed && typeof parsed === 'object') {
+                            parsed.syncRoomId = initialRoom;
+                            return parsed;
+                        }
                     }
                 } catch (e) {}
-                var isCleanUrl = new URLSearchParams(window.location.search || '').get('mode') === 'clean';
                 var fresh = cloneData(DEFAULT_DATA);
-                if (isCleanUrl) {
+                fresh.syncRoomId = initialRoom;
+                if (urlParamsObj.get('mode') === 'clean') {
                     fresh.students = [];
                     fresh.teachers = [];
                     fresh.expenses = [];
@@ -1618,8 +1520,40 @@
                 safeSetStorage(STORAGE_KEY, JSON.stringify(fresh));
                 return fresh;
             }
+
             var appData = loadAppData();
             ensureAppDataIntegrity();
+
+            function applyUrlClientPresetIfPresent() {
+                try {
+                    var params = new URLSearchParams(window.location.search || '');
+                    var cName = (params.get('client') || '').trim();
+                    var room = normalizeRoomCode(params.get('room'));
+                    var mode = (params.get('mode') || '').trim();
+                    var role = (params.get('role') || '').trim().toLowerCase();
+                    if (cName) appData.instituteName = cName;
+                    if (room) {
+                        appData.syncRoomId = room;
+                        STORAGE_KEY = getStorageKeyForRoom(room);
+                        saveLastRoom(room);
+                    }
+                    if (mode === 'clean' && !safeGetStorage('savitri_clean_init_' + (room || cName))) {
+                        appData.students = [];
+                        appData.teachers = [];
+                        appData.expenses = [];
+                        appData.attendance = {};
+                        appData.routines = [];
+                        appData.testPapers = [];
+                        appData.toppersShowcase = [];
+                        appData.memoriesShowcase = [];
+                        safeSetStorage('savitri_clean_init_' + (room || cName), '1');
+                        safeSetStorage(STORAGE_KEY, JSON.stringify(appData));
+                        setTimeout(pushDataToCloudNow, 200);
+                    }
+                    if (role === 'teacher') currentUserRole = 'teacher';
+                } catch (e) {}
+            }
+            applyUrlClientPresetIfPresent();
 
             function computeClassRankings(cls) {
                 var clsTests = (appData.testPapers || []).filter(function (tp) { return tp.className === cls; });
@@ -1671,52 +1605,8 @@
                 });
             };
 
-            function applyUrlClientPresetIfPresent() {
-                try {
-                    var params = new URLSearchParams(window.location.search || '');
-                    var cName = (params.get('client') || '').trim();
-                    var room = normalizeRoomCode(params.get('room'));
-                    var mode = (params.get('mode') || '').trim();
-                    var role = (params.get('role') || '').trim().toLowerCase();
-                    if (cName) appData.instituteName = cName;
-                    if (room) {
-                        appData.syncRoomId = room;
-                        STORAGE_KEY = 'savitri_institute_portal_v7_' + room;
-                    }
-                    if (mode === 'clean' && !safeGetStorage('savitri_clean_init_' + (room || cName))) {
-                        appData.students = [];
-                        appData.teachers = [];
-                        appData.expenses = [];
-                        appData.attendance = {};
-                        appData.routines = [];
-                        appData.testPapers = [];
-                        appData.toppersShowcase = [];
-                        appData.memoriesShowcase = [];
-                        safeSetStorage('savitri_clean_init_' + (room || cName), '1');
-                        safeSetStorage(STORAGE_KEY, JSON.stringify(appData));
-                        if (typeof pushDataToCloudNow === 'function') {
-                            setTimeout(pushDataToCloudNow, 200);
-                        }
-                    }
-                    if (role === 'teacher') currentUserRole = 'teacher';
-                } catch (e) {}
-            }
-            applyUrlClientPresetIfPresent();
-
             function applyRoleVisibility() {
                 var isTeacher = currentUserRole === 'teacher';
-             var isClientLink = new URLSearchParams(window.location.search || '').get('mode') === 'clean' || new URLSearchParams(window.location.search || '').has('client');
-var brandingNav = document.getElementById('nav-whitelabel');
-if (brandingNav) {
-    if (isTeacher || isClientLink) brandingNav.classList.add('hidden');
-    else brandingNav.classList.remove('hidden');
-}
-var resetBtn = document.querySelector('button[onclick="resetTo102DemoData()"]');
-if (resetBtn) {
-    if (isTeacher || isClientLink) resetBtn.classList.add('hidden');
-    else resetBtn.classList.remove('hidden');
-}
-
                 var dashNav = document.getElementById('nav-dashboard');
                 if (dashNav) {
                     if (isTeacher) dashNav.classList.add('hidden');
@@ -1764,14 +1654,8 @@ if (resetBtn) {
                 var cur = (document.getElementById('currentAdminPinInput').value || '').trim();
                 var nextPin = (document.getElementById('newAdminPinInput').value || '').trim();
                 var savedPin = String(appData.adminPin || '1234');
-                if (cur !== savedPin) {
-                    showToast('Current Admin PIN गलत है!', 'error');
-                    return;
-                }
-                if (nextPin.length < 4) {
-                    showToast('नया PIN कम से कम 4 अंक/अक्षर का होना चाहिए!', 'error');
-                    return;
-                }
+                if (cur !== savedPin) { showToast('Current Admin PIN गलत है!', 'error'); return; }
+                if (nextPin.length < 4) { showToast('नया PIN कम से कम 4 अंक/अक्षर का होना चाहिए!', 'error'); return; }
                 appData.adminPin = nextPin;
                 saveAppData();
                 document.getElementById('currentAdminPinInput').value = '';
@@ -1783,7 +1667,7 @@ if (resetBtn) {
             window.switchView = function (viewName) {
                 var teacherAllowed = ['attendance', 'routine', 'tests'];
                 if (currentUserRole === 'teacher' && teacherAllowed.indexOf(viewName) === -1) viewName = 'attendance';
-                var views = ['dashboard', 'routine', 'tests', 'class-students', 'teachers', 'attendance', 'reminders', 'expenses', 'excel', 'whitelabel'];
+                var views = ['dashboard', 'routine', 'tests', 'class-students', 'teachers', 'attendance', 'reminders', 'expenses', 'excel'];
                 views.forEach(function (v) {
                     var el = document.getElementById('view-' + v);
                     if (el) { if (v === viewName) el.classList.remove('hidden'); else el.classList.add('hidden'); }
@@ -1797,13 +1681,6 @@ if (resetBtn) {
                 if (viewName === 'attendance') renderAttendanceView();
                 if (viewName === 'reminders') renderBulkRemindersView();
                 if (viewName === 'expenses') renderExpensesView();
-                if (viewName === 'whitelabel') {
-                    document.getElementById('wlInstituteName').value = appData.instituteName || '';
-                    document.getElementById('wlTagline').value = appData.instituteTagline || '';
-                    document.getElementById('wlDirectorName').value = appData.directorName || '';
-                    document.getElementById('wlInstitutePhone').value = appData.institutePhone || '';
-                    document.getElementById('wlInstituteAddress').value = appData.instituteAddress || '';
-                }
             };
 
             window.setHomeWingFilter = function (wing) {
@@ -1835,18 +1712,16 @@ if (resetBtn) {
 
             function renderDashboard() {
                 ensureAppDataIntegrity();
+                var syncBtn = document.getElementById('cloudSyncHeaderBtn');
+                if (syncBtn) syncBtn.textContent = '☁️ Live Sync: ' + appData.syncRoomId;
                 document.getElementById('instituteTitleDisplay').textContent = appData.instituteName || 'SAVITRI INSTITUTE';
                 var headerLogoImg = document.getElementById('headerLogoImg');
                 var headerDefaultSvg = document.getElementById('headerDefaultSvg');
                 if (headerLogoImg && headerDefaultSvg) {
                     if (appData.instituteLogo) {
-                        headerLogoImg.src = appData.instituteLogo;
-                        headerLogoImg.classList.remove('hidden');
-                        headerDefaultSvg.classList.add('hidden');
+                        headerLogoImg.src = appData.instituteLogo; headerLogoImg.classList.remove('hidden'); headerDefaultSvg.classList.add('hidden');
                     } else {
-                        headerLogoImg.removeAttribute('src');
-                        headerLogoImg.classList.add('hidden');
-                        headerDefaultSvg.classList.remove('hidden');
+                        headerLogoImg.removeAttribute('src'); headerLogoImg.classList.add('hidden'); headerDefaultSvg.classList.remove('hidden');
                     }
                 }
                 document.getElementById('instituteSubtitleDisplay').textContent = appData.instituteTagline || '';
@@ -2130,15 +2005,7 @@ if (resetBtn) {
                 document.getElementById('formTestFilePreview').textContent = '';
                 var fi = document.getElementById('formTestFileInput'); if (fi) fi.value = '';
                 var clsSel = document.getElementById('formTestClass');
-                if (clsSel) {
-                    if (!Array.from(clsSel.options).some(function (o) { return o.value === cls; })) {
-                        var opt = document.createElement('option');
-                        opt.value = cls;
-                        opt.textContent = 'Class ' + cls;
-                        clsSel.appendChild(opt);
-                    }
-                    clsSel.value = cls;
-                }
+                if (clsSel) clsSel.value = cls;
                 document.getElementById('formTestSubject').value = '';
                 document.getElementById('formTestTitle').value = '';
                 document.getElementById('formTestDate').value = new Date().toISOString().split('T')[0];
@@ -2221,14 +2088,14 @@ if (resetBtn) {
                     var hasAll = (id === 'reminderClassFilter' || id === 'routineClassFilterSelect' || id === 'testsViewClassFilter');
                     var cur = el.value;
                     el.innerHTML = (hasAll ? '<option value="all">All Classes</option>' : '') + CLASSES.map(function (c) { return '<option value="' + escapeHTML(c) + '">Class ' + escapeHTML(c) + '</option>'; }).join('');
-                    if (cur) el.value = cur;
+                    if (cur && Array.from(el.options).some(function (o) { return o.value === cur; })) el.value = cur;
                 });
                 ['formStudentSection', 'attendanceSectionSelect'].forEach(function (id) {
                     var el = document.getElementById(id); if (!el) return;
                     var hasAll = (id === 'attendanceSectionSelect');
                     var cur = el.value;
                     el.innerHTML = (hasAll ? '<option value="all">All Sections</option>' : '') + secs.map(function (s) { return '<option value="' + escapeHTML(s) + '">Section ' + escapeHTML(s) + '</option>'; }).join('');
-                    if (cur) el.value = cur;
+                    if (cur && Array.from(el.options).some(function (o) { return o.value === cur; })) el.value = cur;
                 });
             }
             window.addNewCustomClass = function () {
@@ -2422,15 +2289,7 @@ if (resetBtn) {
                 document.getElementById('formStudentPhotoData').value = '';
                 document.getElementById('studentPhotoPreviewBox').innerHTML = 'PHOTO';
                 var clsSel = document.getElementById('formStudentClass');
-                if (clsSel) {
-                    if (!Array.from(clsSel.options).some(function (o) { return o.value === cls; })) {
-                        var opt = document.createElement('option');
-                        opt.value = cls;
-                        opt.textContent = 'Class ' + cls;
-                        clsSel.appendChild(opt);
-                    }
-                    clsSel.value = cls;
-                }
+                if (clsSel) clsSel.value = cls;
                 var prefix = String(cls).replace(/th$/i, '');
                 document.getElementById('formStudentRoll').value = prefix + String(appData.students.filter(function (s) { return s.className === cls; }).length + 1).padStart(2, '0');
                 document.getElementById('formStudentYear').value = appData.selectedYear || '2026';
@@ -2439,6 +2298,7 @@ if (resetBtn) {
             window.openEditStudentModal = function (studentId) {
                 var s = appData.students.find(function (st) { return st.id === studentId; });
                 if (!s) return;
+                syncClassAndSectionDropdowns();
                 document.getElementById('studentFormTitle').textContent = 'Edit Student Biodata & Photo';
                 document.getElementById('formStudentId').value = s.id;
                 document.getElementById('formStudentPhotoData').value = s.photo || '';
@@ -2702,36 +2562,20 @@ if (resetBtn) {
                 var msg = buildAbsentAlertText(s, dateStr).replace(/\*/g, '');
                 window.location.href = 'sms:' + ph + '?body=' + encodeURIComponent(msg);
             };
-                        window.sendAbsentAlertToAllToday = function () {
+            window.sendAbsentAlertToAllToday = function () {
                 var data = getTodayAbsentStudents();
-                if (data.list.length === 0) {
-                    showToast('आज कोई Absent छात्र नहीं है!', 'error');
-                    return;
-                }
-
+                if (data.list.length === 0) { showToast('आज कोई Absent छात्र नहीं है!', 'error'); return; }
                 var numbers = data.list.map(function (s) {
                     var ph = String(s.mobile || '').replace(/\D/g, '');
                     return ph.length > 10 ? ph.slice(-10) : ph;
-                }).filter(function (ph) {
-                    return ph.length === 10;
-                });
-
-                if (numbers.length === 0) {
-                    showToast('Valid mobile numbers नहीं मिले!', 'error');
-                    return;
-                }
-
-                numbers = numbers.filter(function (num, idx, arr) {
-                    return arr.indexOf(num) === idx;
-                });
-
+                }).filter(function (ph) { return ph.length === 10; });
+                if (numbers.length === 0) { showToast('Valid mobile numbers नहीं मिले!', 'error'); return; }
+                numbers = numbers.filter(function (num, idx, arr) { return arr.indexOf(num) === idx; });
                 var msg = 'नमस्ते, ' + appData.instituteName + ' से सूचित किया जाता है कि आपका बच्चा आज दिनांक ' + data.dateStr + ' को कोचिंग क्लास में अनुपस्थित (Absent) है। धन्यवाद!';
-
                 window.copyAllAbsentMessagesToday();
                 window.location.href = 'sms:' + numbers.join(',') + '?body=' + encodeURIComponent(msg);
                 showToast('📩 ' + numbers.length + ' Absent parents के साथ SMS ऐप खुल रहा है!', 'success');
             };
-
             window.copyAllAbsentMessagesToday = function () {
                 var data = getTodayAbsentStudents();
                 if (data.list.length === 0) { showToast('कोई Absent छात्र नहीं मिला।', 'error'); return; }
@@ -2758,7 +2602,12 @@ if (resetBtn) {
             };
             function getFilteredDueStudents() {
                 var cls = (document.getElementById('reminderClassFilter') && document.getElementById('reminderClassFilter').value) || 'all';
-                return appData.students.filter(function (s) { return ((Number(s.totalFee) || 0) - (Number(s.paidFee) || 0) > 0) && (cls === 'all' || s.className === cls); });
+                var yr = (document.getElementById('reminderYearFilter') && document.getElementById('reminderYearFilter').value) || 'all';
+                return appData.students.filter(function (s) {
+                    return ((Number(s.totalFee) || 0) - (Number(s.paidFee) || 0) > 0) &&
+                           (cls === 'all' || s.className === cls) &&
+                           (yr === 'all' || (s.academicYear || '2026') === yr);
+                });
             }
             function renderBulkRemindersView() {
                 var dueList = getFilteredDueStudents();
@@ -2840,15 +2689,6 @@ if (resetBtn) {
                 if (logoInp) appData.instituteLogo = logoInp.value || '';
                 saveAppData(); renderDashboard(); window.closeModal('instituteNameModal'); showToast('Institute name & logo updated!', 'success');
             };
-            window.saveWhiteLabelPanelForm = function (event) {
-                event.preventDefault();
-                appData.instituteName = document.getElementById('wlInstituteName').value.trim() || appData.instituteName;
-                appData.instituteTagline = document.getElementById('wlTagline').value.trim();
-                appData.directorName = document.getElementById('wlDirectorName').value.trim();
-                appData.institutePhone = document.getElementById('wlInstitutePhone').value.trim();
-                appData.instituteAddress = document.getElementById('wlInstituteAddress').value.trim();
-                saveAppData(); renderDashboard(); showToast('Branding saved!', 'success');
-            };
             window.openCloudSyncModal = function () {
                 document.getElementById('syncRoomIdInput').value = getActiveSyncRoom();
                 window.openModal('cloudSyncModal');
@@ -2856,7 +2696,8 @@ if (resetBtn) {
             window.saveAndConnectSyncRoom = function () {
                 var normRoom = normalizeRoomCode(document.getElementById('syncRoomIdInput').value) || 'demo1';
                 clearTimeout(cloudPushTimer);
-                STORAGE_KEY = 'savitri_institute_portal_v7_' + normRoom;
+                saveLastRoom(normRoom);
+                STORAGE_KEY = getStorageKeyForRoom(normRoom);
                 var existingRaw = safeGetStorage(STORAGE_KEY);
                 if (existingRaw) {
                     try {
@@ -2873,19 +2714,30 @@ if (resetBtn) {
                 window.closeModal('cloudSyncModal');
                 showToast('Connected to room: ' + normRoom, 'success');
             };
-            window.openClientOnboardingWizard = function () { window.openModal('clientOnboardingModal'); };
+            window.openClientOnboardingWizard = function () {
+                document.getElementById('wizRoomId').value = '';
+                window.openModal('clientOnboardingModal');
+            };
             window.completeClientOnboarding = function (event) {
                 event.preventDefault();
+                var room = normalizeRoomCode(document.getElementById('wizRoomId').value);
+                if (!room) { showToast('Client Room ID डालें!', 'error'); return; }
+                appData = cloneData(DEFAULT_DATA);
+                appData.syncRoomId = room;
                 appData.instituteName = document.getElementById('wizCoachingName').value.trim();
                 appData.instituteAddress = document.getElementById('wizAddress').value.trim();
                 appData.institutePhone = document.getElementById('wizPhone').value.trim();
-                if (document.getElementById('wizDataMode').value === 'clean') appData.students = [];
-                saveAppData(); window.closeModal('clientOnboardingModal'); renderDashboard(); showToast('Setup complete!', 'success');
+                saveLastRoom(room);
+                STORAGE_KEY = getStorageKeyForRoom(room);
+                saveAppData();
+                window.closeModal('clientOnboardingModal');
+                renderDashboard();
+                showToast('Setup complete for room: ' + room, 'success');
             };
             window.openSendClientLiveLinkModal = function () {
                 document.getElementById('clientShareCoachingName').value = appData.instituteName || 'SAVITRI INSTITUTE';
                 document.getElementById('clientSharePhoneInput').value = '';
-                document.getElementById('clientShareRoomInput').value = appData.syncRoomId || 'demo1';
+                document.getElementById('clientShareRoomInput').value = getActiveSyncRoom();
                 document.getElementById('clientShareModeSelect').value = 'demo';
                 window.refreshClientSharePreview(); window.openModal('sendClientLiveLinkModal');
             };
@@ -2912,12 +2764,11 @@ if (resetBtn) {
                 copyTextFallback(msg);
                 window.open(rawPhone.length >= 10 ? ('https://wa.me/' + (rawPhone.length === 10 ? '91' + rawPhone : rawPhone) + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg)), '_blank');
             };
-            window.resetTo102DemoData = function () { appData = cloneData(DEFAULT_DATA); saveAppData(); renderDashboard(); showToast('102 Demo Students & 8 Teachers restored!', 'success'); };
-            window.exportBackupJSON = function () { var a = document.createElement('a'); a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appData)); a.download = 'savitri_institute_backup.json'; a.click(); };
+            window.exportBackupJSON = function () { var a = document.createElement('a'); a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appData)); a.download = 'savitri_institute_backup_' + getActiveSyncRoom() + '.json'; a.click(); };
             window.importBackupJSON = function (event) {
                 var f = event.target.files && event.target.files[0]; if (!f) return;
                 var r = new FileReader();
-                r.onload = function (e) { try { var p = JSON.parse(e.target.result); if (p && Array.isArray(p.students)) { appData = p; ensureAppDataIntegrity(); saveAppData(); renderDashboard(); showToast('Backup restored!', 'success'); } } catch (err) { showToast('Invalid backup file', 'error'); } };
+                r.onload = function (e) { try { var p = JSON.parse(e.target.result); if (p && Array.isArray(p.students)) { p.syncRoomId = getActiveSyncRoom(); appData = p; ensureAppDataIntegrity(); saveAppData(); renderDashboard(); showToast('Backup restored!', 'success'); } } catch (err) { showToast('Invalid backup file', 'error'); } };
                 r.readAsText(f);
             };
             window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
@@ -2925,7 +2776,6 @@ if (resetBtn) {
 
             window.renderStudentList = renderStudentList;
             window.currentSelectedClass = currentSelectedClass;
-
             window.renderTeacherList = renderTeacherList;
             window.renderAttendanceView = renderAttendanceView;
             window.renderBulkRemindersView = renderBulkRemindersView;
@@ -2951,5 +2801,3 @@ if (resetBtn) {
     </script>
 </body>
 </html>
-
-
